@@ -43,17 +43,13 @@ type LogoProps = { className?: string; tone?: "dark" | "light" };
 export function Logo({ className = "", tone = "dark" }: LogoProps) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark className="h-11 w-11 shrink-0" />
+      <LogoMark className="h-10 w-10 shrink-0" />
       <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-xl font-semibold uppercase tracking-[0.18em] ${
-            tone === "dark" ? "text-ink" : "text-white"
-          }`}
-        >
+        <span className={`font-display text-2xl font-bold ${tone === "dark" ? "text-iron" : "text-chalk"}`}>
           Henrique
         </span>
-        <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.42em] text-gold-500">
-          Personal Trainer
+        <span className={`mt-0.5 text-sm font-medium ${tone === "dark" ? "text-steel" : "text-chalk/70"}`}>
+          Personal trainer
         </span>
       </span>
     </span>

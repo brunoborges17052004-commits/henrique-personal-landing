@@ -94,7 +94,7 @@ export function ImageCarousel({ slides, autoplayMs = 4500 }: ImageCarouselProps)
         {slides.map((slide, i) => (
           <figure
             key={slide.src}
-            className="group relative aspect-[4/5] shrink-0 basis-[82%] snap-start overflow-hidden rounded-3xl bg-gold-100 sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
+            className="group relative aspect-[4/5] shrink-0 basis-[82%] snap-start overflow-hidden rounded-[3px] bg-chalk-deep sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
             aria-roledescription="slide"
             aria-label={`${i + 1} de ${slides.length}`}
           >
@@ -104,14 +104,11 @@ export function ImageCarousel({ slides, autoplayMs = 4500 }: ImageCarouselProps)
               fill
               quality={90}
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw"
-              className={`object-cover transition duration-700 group-hover:scale-105 ${slide.position ?? "object-center"}`}
+              className={`object-cover ${slide.position ?? "object-center"}`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/5 to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6">
-              <span className="h-px w-8 bg-gold-300" />
-              <span className="font-display text-lg uppercase tracking-[0.14em] text-white">
-                {slide.caption}
-              </span>
+            <div className="absolute inset-0 bg-gradient-to-t from-iron/80 via-iron/0 to-transparent" />
+            <figcaption className="absolute inset-x-0 bottom-0 p-6 font-display text-2xl font-semibold text-chalk">
+              {slide.caption}
             </figcaption>
           </figure>
         ))}
@@ -126,8 +123,8 @@ export function ImageCarousel({ slides, autoplayMs = 4500 }: ImageCarouselProps)
               onClick={() => scrollToIndex(i)}
               aria-label={`Ir para a foto ${i + 1}`}
               aria-current={active === i}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                active === i ? "w-10 bg-gold-500" : "w-4 bg-gold-200 hover:bg-gold-300"
+              className={`h-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-medal motion-reduce:transition-none ${
+                active === i ? "w-10 bg-iron" : "w-5 bg-iron/20 hover:bg-iron/40"
               }`}
             />
           ))}
@@ -138,7 +135,7 @@ export function ImageCarousel({ slides, autoplayMs = 4500 }: ImageCarouselProps)
             type="button"
             onClick={() => step(-1)}
             aria-label="Foto anterior"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-400 text-ink transition hover:bg-gold-500 hover:text-white"
+            className="flex h-12 w-12 items-center justify-center rounded-[3px] border border-iron/30 text-iron transition-colors hover:border-iron hover:bg-chalk-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-medal"
           >
             <ChevronIcon className="h-5 w-5 rotate-180" />
           </button>
@@ -146,7 +143,7 @@ export function ImageCarousel({ slides, autoplayMs = 4500 }: ImageCarouselProps)
             type="button"
             onClick={() => step(1)}
             aria-label="Próxima foto"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white transition hover:bg-gold-500"
+            className="flex h-12 w-12 items-center justify-center rounded-[3px] bg-iron text-chalk transition-colors hover:bg-iron-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-medal"
           >
             <ChevronIcon className="h-5 w-5" />
           </button>

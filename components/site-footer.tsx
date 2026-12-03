@@ -3,48 +3,50 @@ import { Logo } from "@/components/logo";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { site, whatsappLink } from "@/lib/site";
 
+const linkClass =
+  "rounded-[2px] text-chalk/80 transition-colors hover:text-chalk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-medal";
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-gold-200 bg-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
+    <footer className="bg-iron px-5 text-chalk sm:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
-          <Logo />
-          <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-            Consultoria online e acompanhamento presencial na Zona Norte de São Paulo para quem decidiu evoluir de
-            verdade.
+          <Logo tone="light" />
+          <p className="max-w-xs leading-relaxed text-chalk/70">
+            Consultoria online e acompanhamento presencial na Zona Norte de São Paulo.
           </p>
         </div>
 
-        <div>
-          <p className="font-display text-sm uppercase tracking-[0.2em] text-gold-600">Navegação</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/" className="hover:text-gold-600">Início</Link></li>
-            <li><Link href="/#consultoria" className="hover:text-gold-600">Consultoria</Link></li>
-            <li><Link href="/#galeria" className="hover:text-gold-600">Galeria</Link></li>
-            <li><Link href="/sobre" className="hover:text-gold-600">Sobre mim</Link></li>
+        <nav aria-label="Rodapé">
+          <h2 className="font-display text-lg font-semibold text-medal-light">Páginas</h2>
+          <ul className="mt-4 space-y-2.5">
+            <li><Link href="/" className={linkClass}>Início</Link></li>
+            <li><Link href="/#consultoria" className={linkClass}>Consultoria</Link></li>
+            <li><Link href="/#galeria" className={linkClass}>Galeria</Link></li>
+            <li><Link href="/sobre" className={linkClass}>Sobre mim</Link></li>
           </ul>
-        </div>
+        </nav>
 
         <div>
-          <p className="font-display text-sm uppercase tracking-[0.2em] text-gold-600">Contato</p>
-          <ul className="mt-4 space-y-3 text-sm">
+          <h2 className="font-display text-lg font-semibold text-medal-light">Contato</h2>
+          <ul className="mt-4 space-y-3">
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-gold-600">
-                <WhatsAppIcon className="h-4 w-4 text-gold-500" />
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${linkClass}`}>
+                <WhatsAppIcon className="h-4 w-4" />
                 {site.whatsappDisplay}
               </a>
             </li>
             <li>
-              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-gold-600">
-                <InstagramIcon className="h-4 w-4 text-gold-500" />
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${linkClass}`}>
+                <InstagramIcon className="h-4 w-4" />
                 {site.instagramHandle}
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-gold-100">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-xs text-ink-soft sm:px-8">
+      <div className="mx-auto max-w-7xl border-t border-chalk/10">
+        <p className="py-6 text-sm text-chalk/60">
           © 2026 {site.brand}. Todos os direitos reservados.
         </p>
       </div>
