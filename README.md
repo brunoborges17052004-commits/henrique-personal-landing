@@ -1,5 +1,7 @@
 # Henrique Personal — Landing Page
 
+**🔗 Site no ar:** [henrique-personal-landing.vercel.app](https://henrique-personal-landing.vercel.app/)
+
 Landing page para um personal trainer, desenvolvida para um cliente real. O objetivo do site é apresentar o profissional, os planos de acompanhamento (online e presencial) e converter visitantes em contatos pelo WhatsApp.
 
 ## Funcionalidades
@@ -18,6 +20,7 @@ Landing page para um personal trainer, desenvolvida para um cliente real. O obje
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS 4](https://tailwindcss.com)
 - ESLint
+- Deploy na [Vercel](https://vercel.com)
 
 ## Decisões técnicas
 

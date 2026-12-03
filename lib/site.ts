@@ -1,4 +1,5 @@
 export const site = {
+  url: "https://henrique-personal-landing.vercel.app",
   brand: "Henrique Personal",
   tagline: "Personal Trainer",
   whatsappNumber: "5511943826479",
