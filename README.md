@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Henrique Personal — Landing Page
 
-## Getting Started
+Landing page para um personal trainer, desenvolvida para um cliente real. O objetivo do site é apresentar o profissional, os planos de acompanhamento (online e presencial) e converter visitantes em contatos pelo WhatsApp.
 
-First, run the development server:
+## Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Página inicial** com hero, estatísticas, planos de acompanhamento e chamadas para ação
+- **Página "Sobre"** (`/sobre`) contando a trajetória do profissional
+- **Carrossel de imagens** com autoplay, pausa ao interagir e navegação por setas/indicadores
+- **Botão flutuante de WhatsApp** com mensagens pré-preenchidas diferentes para cada plano
+- **Layout responsivo** (mobile first)
+- **Imagens otimizadas** com `next/image`
+
+## Tecnologias
+
+- [Next.js 16](https://nextjs.org) (App Router, Server Components)
+- [React 19](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- ESLint
+
+## Decisões técnicas
+
+- **Server Components por padrão**: só o carrossel usa `"use client"`, porque depende de estado e eventos do navegador. O resto da página é renderizado no servidor, reduzindo o JavaScript enviado ao cliente.
+- **Configuração centralizada** em `lib/site.ts` (contatos, redes sociais e mensagens do WhatsApp), para que mudanças de conteúdo não exijam mexer nos componentes.
+- **Componentes pequenos e reutilizáveis** (`SectionHeading`, `ButtonLink`, `CtaBanner`) em vez de repetir marcação entre páginas.
+- **Ícones em SVG inline** (`components/icons.tsx`), sem dependência de biblioteca de ícones.
+
+## Estrutura
+
+```
+app/
+  page.tsx          # página inicial
+  sobre/page.tsx    # página "Sobre"
+  layout.tsx        # layout raiz (header, footer, fontes)
+components/         # componentes de feature (carrossel, header, footer...)
+  ui/               # primitivos reutilizáveis
+lib/                # configuração do site e dados da galeria
+public/images/      # fotos usadas no site
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Como rodar localmente
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pré-requisito: Node.js 20 ou superior.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Acesse [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+Outros comandos:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build       # build de produção
+npm run type-check  # checagem de tipos
+npm run lint        # lint
+```
