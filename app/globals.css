@@ -19,7 +19,7 @@
 
   --animate-scale-fill: scale-fill 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee: marquee 60s linear infinite;
 
   @keyframes marquee {
     to {
@@ -113,5 +113,40 @@ body {
   }
   [data-reveal="line"]:not([data-visible]) {
     transform: scaleX(0);
+  }
+}
+
+/* Títulos palavra por palavra: cada palavra sobe por trás da sua própria máscara */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="words"] [data-w] {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: top;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+  [data-reveal="words"] [data-wi] {
+    display: inline-block;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(var(--reveal-delay, 0ms) + var(--i, 0) * 55ms);
+  }
+  [data-reveal="words"]:not([data-visible]) [data-wi] {
+    transform: translateY(115%);
+  }
+
+  /* Failsafe: se o JS não assumir em 3s, mostra tudo em vez de deixar a página vazia */
+  html:not([data-reveal-ready]) [data-reveal]:not([data-visible]),
+  html:not([data-reveal-ready]) [data-reveal]:not([data-visible]) > [data-reveal-inner],
+  html:not([data-reveal-ready]) [data-reveal]:not([data-visible]) > img,
+  html:not([data-reveal-ready]) [data-reveal]:not([data-visible]) [data-wi] {
+    animation: reveal-failsafe 0.01s linear 3s forwards;
+  }
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
   }
 }

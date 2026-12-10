@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronIcon } from "@/components/icons";
+import { requestScrollFrame, subscribeScroll } from "@/lib/scroll-frame";
 
 const START = 48;
 const END = 100;
@@ -10,8 +11,8 @@ const ticks = Array.from({ length: END - START + 1 }, (_, i) => START + i);
 const END_THRESHOLD = 0.97;
 
 /**
- * Medidor de leitura: uma régua (48 a 100 kg) no canto direito em telas grandes
- * e uma barra fina no topo no celular. Ao chegar ao fim aparece "Voltar ao topo".
+ * Medidor de leitura: uma régua (48 a 100 kg) no canto direito só em telas com
+ * espaço lateral livre (1500px+); abaixo disso, uma barra fina no topo. Ao chegar ao fim aparece "Voltar ao topo".
  * O progresso é gravado direto no DOM para não re-renderizar a cada frame.
  */
 export function ScrollMeter() {
@@ -20,46 +21,35 @@ export function ScrollMeter() {
   const [atEnd, setAtEnd] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
-
     const update = () => {
-      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
       rootRef.current?.style.setProperty("--p", progress.toFixed(4));
       if (kgRef.current) kgRef.current.textContent = String(Math.round(START + (END - START) * progress));
       setAtEnd(progress >= END_THRESHOLD);
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const unsubscribe = subscribeScroll(update);
     // O tamanho da página muda quando imagens e fontes carregam
-    const resizeObserver = new ResizeObserver(schedule);
+    const resizeObserver = new ResizeObserver(requestScrollFrame);
     resizeObserver.observe(document.body);
 
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      unsubscribe();
       resizeObserver.disconnect();
-      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <div ref={rootRef} style={{ "--p": 0 } as CSSProperties}>
       {/* Celular: barra fina no topo da tela */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-1 lg:hidden">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-1 min-[1500px]:hidden">
         <div className="h-full origin-left bg-medal" style={{ transform: "scaleX(var(--p))" }} />
       </div>
 
       {/* Telas grandes: régua vertical com a leitura em kg */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed right-1 top-1/2 z-30 hidden h-[52vh] -translate-y-1/2 select-none lg:block"
+        className="pointer-events-none fixed right-1 top-1/2 z-30 hidden h-[52vh] -translate-y-1/2 select-none min-[1500px]:block"
       >
         <div className="relative h-full w-5 rounded-[2px] bg-chalk/85">
           <div className="absolute inset-y-0 right-0 flex w-5 flex-col items-end justify-between">

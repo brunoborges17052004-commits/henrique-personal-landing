@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CtaBanner } from "@/components/cta-banner";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
+import { RevealText } from "@/components/reveal-text";
 import { SectionHeading } from "@/components/section-heading";
 import { ButtonLink } from "@/components/ui/button-link";
 import { site, whatsappLink } from "@/lib/site";
@@ -53,11 +54,13 @@ export default function SobrePage() {
             <Reveal as="p" className="text-lg text-steel">
               Prazer, eu sou o Henrique.
             </Reveal>
-            <Reveal variant="mask" delay={100}>
-              <h1 className="mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.02em] text-iron">
-                De 48 kg a 100 kg. E a história continua.
-              </h1>
-            </Reveal>
+            <RevealText
+              as="h1"
+              delay={100}
+              className="mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.02em] text-iron"
+            >
+              De 48 kg a 100 kg. E a história continua.
+            </RevealText>
             <Reveal as="p" delay={350} className="mt-7 max-w-xl text-lg leading-relaxed text-steel">
               Sou personal trainer e atleta de fisiculturismo. Hoje a minha missão é ajudar você a escrever a sua
               própria história de evolução.

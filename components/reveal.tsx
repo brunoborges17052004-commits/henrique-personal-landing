@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { subscribeScroll } from "@/lib/scroll-frame";
 
 type RevealVariant = "up" | "mask" | "image" | "line";
 type RevealTag = "div" | "li" | "article" | "p" | "span" | "figcaption";
@@ -17,12 +18,17 @@ type RevealProps = {
 };
 
 const pending = new Set<HTMLElement>();
-let frame = 0;
-let listening = false;
+let unsubscribe: (() => void) | null = null;
+
+function stopIfIdle() {
+  if (pending.size === 0 && unsubscribe) {
+    unsubscribe();
+    unsubscribe = null;
+  }
+}
 
 /** Revela tudo o que já está na tela ou ficou acima dela (cobre scroll rápido e âncoras). */
 function check() {
-  frame = 0;
   const limit = window.innerHeight * 0.92;
   for (const node of pending) {
     if (node.getBoundingClientRect().top < limit) {
@@ -30,31 +36,28 @@ function check() {
       pending.delete(node);
     }
   }
+  stopIfIdle();
 }
 
-function schedule() {
-  if (!frame) frame = requestAnimationFrame(check);
-}
-
-function track(node: HTMLElement): () => void {
+/** Registra um elemento para ser revelado. Usado por Reveal e RevealText. */
+export function trackReveal(node: HTMLElement): () => void {
+  // Avisa o CSS que o JS assumiu (cancela o failsafe que mostra tudo após 3s)
+  document.documentElement.setAttribute("data-reveal-ready", "");
   // Um nó já revelado não volta para a fila quando o React re-registra o ref
   if (node.hasAttribute("data-visible")) return () => {};
   pending.add(node);
-  if (!listening) {
-    listening = true;
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-  }
-  schedule();
+  unsubscribe ??= subscribeScroll(check);
   return () => {
     pending.delete(node);
+    stopIfIdle();
   };
 }
 
 /**
  * Faz o conteúdo surgir quando entra na tela. O estado inicial escondido só
  * existe em CSS (com JavaScript ativo e sem prefers-reduced-motion), então
- * sem JS ou com movimento reduzido o conteúdo aparece normalmente.
+ * sem JS ou com movimento reduzido o conteúdo aparece normalmente. Se o JS
+ * não assumir em 3s, o CSS mostra tudo mesmo assim.
  */
 export function Reveal({
   as: Tag = "div",
@@ -64,13 +67,14 @@ export function Reveal({
   "aria-hidden": ariaHidden,
   children,
 }: RevealProps) {
+  // --reveal-delay é um valor por elemento: a exceção justificada ao "só Tailwind"
   const style = delay ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined;
 
   return (
     <Tag
       ref={(node: HTMLElement | null) => {
         if (!node) return;
-        return track(node);
+        return trackReveal(node);
       }}
       data-reveal={variant}
       aria-hidden={ariaHidden}

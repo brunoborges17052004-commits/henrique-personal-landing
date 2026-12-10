@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/reveal";
+import { RevealText } from "@/components/reveal-text";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button-link";
 import { site, whatsappLink } from "@/lib/site";
@@ -13,11 +14,9 @@ export function CtaBanner({
     <section className="bg-medal px-5 py-20 sm:px-8 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
         <div>
-          <Reveal variant="mask">
-            <h2 className="max-w-3xl font-display text-5xl font-bold leading-[0.98] tracking-[-0.01em] text-iron sm:text-6xl lg:text-7xl">
-              {title}
-            </h2>
-          </Reveal>
+          <RevealText className="max-w-3xl font-display text-5xl font-bold leading-[0.98] tracking-[-0.01em] text-iron sm:text-6xl lg:text-7xl">
+            {title}
+          </RevealText>
           <Reveal as="p" delay={150} className="mt-6 max-w-xl text-lg leading-relaxed text-iron/80">
             {text}
           </Reveal>

@@ -1,4 +1,10 @@
+"use client";
+
+import { useState } from "react";
+
 const items = ["Consultoria online", "Zona Norte de São Paulo", "De 48 kg a 100 kg", "Atleta Bodybuilder"];
+/** Cópias da faixa: precisa cobrir telas muito largas durante todo o deslocamento. */
+const COPIES = 6;
 
 function Row({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -18,16 +24,43 @@ function Row({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-/** Faixa de ferro com letreiro contínuo. Pausa com prefers-reduced-motion. */
+/**
+ * Faixa de ferro com letreiro contínuo. Pausa ao passar o mouse, ao focar e
+ * pelo botão (que também serve no toque). Fica estática com prefers-reduced-motion.
+ */
 export function Marquee() {
+  const [paused, setPaused] = useState(false);
+
   return (
-    <section className="overflow-hidden bg-iron py-5" aria-label="Destaques">
-      <div className="flex w-max animate-marquee motion-reduce:w-full motion-reduce:animate-none">
+    <section className="group relative overflow-hidden bg-iron py-5" aria-label="Destaques">
+      <div
+        className={`flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none ${
+          paused ? "[animation-play-state:paused]" : ""
+        }`}
+      >
         <Row />
-        <Row hidden />
-        <Row hidden />
-        <Row hidden />
+        {Array.from({ length: COPIES - 1 }, (_, i) => (
+          <Row key={i} hidden />
+        ))}
       </div>
+
+      <button
+        type="button"
+        onClick={() => setPaused((v) => !v)}
+        aria-pressed={paused}
+        aria-label={paused ? "Retomar letreiro" : "Pausar letreiro"}
+        className="absolute right-0 top-0 flex h-full w-14 items-center justify-center bg-iron text-chalk shadow-[-12px_0_12px_-4px_var(--color-iron)] transition-colors hover:text-medal-light focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-medal motion-reduce:hidden"
+      >
+        {paused ? (
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+            <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+          </svg>
+        )}
+      </button>
     </section>
   );
 }
