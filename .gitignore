@@ -46,3 +46,6 @@ next-env.d.ts
 /*.jpg
 /*.jpeg
 /claude_md.txt
+
+# Playwright MCP artifacts
+.playwright-mcp/

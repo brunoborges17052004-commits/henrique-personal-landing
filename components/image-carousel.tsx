@@ -115,7 +115,7 @@ export function ImageCarousel({ slides, autoplayMs = 4500 }: ImageCarouselProps)
       </div>
 
       <div className="mt-8 flex items-center justify-between gap-6">
-        <div className="flex items-center gap-2.5">
+        <div className="-ml-1.5 flex items-center">
           {slides.map((slide, i) => (
             <button
               key={slide.src}
@@ -123,10 +123,14 @@ export function ImageCarousel({ slides, autoplayMs = 4500 }: ImageCarouselProps)
               onClick={() => scrollToIndex(i)}
               aria-label={`Ir para a foto ${i + 1}`}
               aria-current={active === i}
-              className={`h-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-medal motion-reduce:transition-none ${
-                active === i ? "w-10 bg-iron" : "w-5 bg-iron/20 hover:bg-iron/40"
-              }`}
-            />
+              className="group flex h-11 items-center px-1.5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-medal"
+            >
+              <span
+                className={`block h-1 transition-all duration-300 motion-reduce:transition-none ${
+                  active === i ? "w-10 bg-iron" : "w-5 bg-iron/20 group-hover:bg-iron/40"
+                }`}
+              />
+            </button>
           ))}
         </div>
 

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { CtaBanner } from "@/components/cta-banner";
 import { CheckIcon, MapPinIcon, WhatsAppIcon } from "@/components/icons";
+import { Marquee } from "@/components/marquee";
 import { ImageCarousel } from "@/components/image-carousel";
+import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WeightScale } from "@/components/weight-scale";
@@ -66,22 +68,30 @@ export default function HomePage() {
       <section className="px-5 pb-20 pt-10 sm:px-8 lg:pb-28 lg:pt-16">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
-            <p className="text-lg text-steel">Henrique, personal trainer e atleta de fisiculturismo</p>
+            <Reveal as="p" className="text-lg text-steel">
+              Henrique, personal trainer e atleta de fisiculturismo
+            </Reveal>
             <h1 className="mt-4 font-display text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.02em] text-iron">
-              De 48 kg
-              <br />a 100 kg.
+              <Reveal as="span" variant="mask" delay={100} className="block">
+                De 48 kg
+              </Reveal>
+              <Reveal as="span" variant="mask" delay={260} className="block">
+                a 100 kg.
+              </Reveal>
             </h1>
-            <p className="mt-5 font-display text-3xl font-semibold text-iron sm:text-4xl">Agora o plano é o seu.</p>
+            <Reveal as="p" delay={450} className="mt-5 font-display text-3xl font-semibold text-iron sm:text-4xl">
+              Agora o plano é o seu.
+            </Reveal>
 
             <div className="mt-10 max-w-xl">
               <WeightScale />
             </div>
 
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-steel">
+            <Reveal as="p" delay={700} className="mt-8 max-w-xl text-lg leading-relaxed text-steel">
               Treino planejado para ganhar massa muscular, perder gordura ou ter mais qualidade de vida, com quem
               construiu o próprio físico e subiu aos palcos do fisiculturismo.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            </Reveal>
+            <Reveal delay={850} className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={whatsappLink()}>
                 <WhatsAppIcon className="h-5 w-5" />
                 Começar pelo WhatsApp
@@ -89,11 +99,11 @@ export default function HomePage() {
               <ButtonLink href="/sobre" variant="outline">
                 Conhecer minha história
               </ButtonLink>
-            </div>
+            </Reveal>
           </div>
 
           <figure className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-chalk-deep">
+            <Reveal variant="image" delay={200} className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-chalk-deep">
               <Image
                 src="/images/henrique-barra-retrato.jpg"
                 alt="Henrique fazendo barra ao ar livre ao pôr do sol"
@@ -103,14 +113,20 @@ export default function HomePage() {
                 sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover object-center"
               />
-            </div>
-            <figcaption className="absolute -bottom-5 left-5 border-2 border-iron bg-chalk px-4 py-3 sm:left-auto sm:right-6">
+            </Reveal>
+            <Reveal
+              as="figcaption"
+              delay={1000}
+              className="absolute -bottom-5 left-5 border-2 border-iron bg-chalk px-4 py-3 sm:left-auto sm:right-6"
+            >
               <span className="block font-display text-2xl font-bold leading-none text-iron">Bodybuilder</span>
               <span className="mt-1 block text-sm text-steel">Atleta de fisiculturismo</span>
-            </figcaption>
+            </Reveal>
           </figure>
         </div>
       </section>
+
+      <Marquee />
 
       {/* CONSULTORIA */}
       <section id="consultoria" className="border-t border-iron/10 bg-chalk-deep px-5 py-20 sm:px-8 sm:py-28">
@@ -122,8 +138,10 @@ export default function HomePage() {
 
           <div className="mt-14 grid border-y border-iron/15 lg:grid-cols-2">
             {plans.map((plan, i) => (
-              <article
+              <Reveal
+                as="article"
                 key={plan.name}
+                delay={i * 150}
                 className={`flex flex-col py-10 lg:py-12 ${
                   i === 0 ? "border-b border-iron/15 lg:border-b-0 lg:border-r lg:pr-12" : "lg:pl-12"
                 }`}
@@ -148,7 +166,7 @@ export default function HomePage() {
                   <WhatsAppIcon className="h-5 w-5" />
                   {plan.cta}
                 </ButtonLink>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -162,11 +180,16 @@ export default function HomePage() {
             description="Transformar o corpo vai muito além de levantar peso. É constância, paciência e conhecimento aplicados ao seu objetivo."
           />
           <ul className="border-t border-iron/15">
-            {goals.map((goal) => (
-              <li key={goal.title} className="grid gap-2 border-b border-iron/15 py-7 sm:grid-cols-[1fr_1.3fr] sm:gap-8">
+            {goals.map((goal, i) => (
+              <Reveal
+                as="li"
+                key={goal.title}
+                delay={i * 120}
+                className="grid gap-2 border-b border-iron/15 py-7 sm:grid-cols-[1fr_1.3fr] sm:gap-8"
+              >
                 <h3 className="font-display text-3xl font-bold leading-tight text-iron">{goal.title}</h3>
                 <p className="leading-relaxed text-steel">{goal.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -178,19 +201,19 @@ export default function HomePage() {
           <SectionHeading tone="light" title="Como começar" />
           <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step.title} className="border-t border-chalk/20 pt-6">
+              <Reveal as="li" key={step.title} delay={i * 130} className="border-t border-chalk/20 pt-6">
                 <span className="font-display text-6xl font-bold leading-none text-medal tabular-nums">{i + 1}</span>
                 <h3 className="mt-4 font-display text-2xl font-semibold leading-tight text-chalk">{step.title}</h3>
                 <p className="mt-2 leading-relaxed text-chalk/70">{step.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
-          <div className="mt-14">
+          <Reveal className="mt-14">
             <ButtonLink href={whatsappLink()} variant="medal">
               <WhatsAppIcon className="h-5 w-5" />
               Chamar no WhatsApp
             </ButtonLink>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -201,9 +224,9 @@ export default function HomePage() {
             title="Da academia ao palco"
             description="Anos de treino, disciplina e competição registrados em fotos."
           />
-          <div className="mt-12">
+          <Reveal className="mt-12">
             <ImageCarousel slides={gallery} />
-          </div>
+          </Reveal>
         </div>
       </section>
 

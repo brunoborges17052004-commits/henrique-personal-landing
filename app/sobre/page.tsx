@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBanner } from "@/components/cta-banner";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ButtonLink } from "@/components/ui/button-link";
 import { site, whatsappLink } from "@/lib/site";
@@ -33,7 +34,10 @@ export default function SobrePage() {
       {/* INTRO */}
       <section className="px-5 pb-20 pt-10 sm:px-8 lg:pb-28 lg:pt-16">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div className="relative order-2 mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[3px] bg-chalk-deep lg:order-1 lg:max-w-none">
+          <Reveal
+            variant="image"
+            className="relative order-2 mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[3px] bg-chalk-deep lg:order-1 lg:max-w-none"
+          >
             <Image
               src="/images/henrique-palco-retrato.jpg"
               alt="Henrique no palco de uma competição de fisiculturismo, com medalha"
@@ -43,18 +47,22 @@ export default function SobrePage() {
               sizes="(min-width: 1024px) 40vw, 90vw"
               className="object-cover object-top"
             />
-          </div>
+          </Reveal>
 
           <div className="order-1 lg:order-2">
-            <p className="text-lg text-steel">Prazer, eu sou o Henrique.</p>
-            <h1 className="mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.02em] text-iron">
-              De 48 kg a 100 kg. E a história continua.
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-steel">
+            <Reveal as="p" className="text-lg text-steel">
+              Prazer, eu sou o Henrique.
+            </Reveal>
+            <Reveal variant="mask" delay={100}>
+              <h1 className="mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.02em] text-iron">
+                De 48 kg a 100 kg. E a história continua.
+              </h1>
+            </Reveal>
+            <Reveal as="p" delay={350} className="mt-7 max-w-xl text-lg leading-relaxed text-steel">
               Sou personal trainer e atleta de fisiculturismo. Hoje a minha missão é ajudar você a escrever a sua
               própria história de evolução.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            </Reveal>
+            <Reveal delay={500} className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={whatsappLink()}>
                 <WhatsAppIcon className="h-5 w-5" />
                 Treinar comigo
@@ -63,7 +71,7 @@ export default function SobrePage() {
                 <InstagramIcon className="h-5 w-5" />
                 {site.instagramHandle}
               </ButtonLink>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -73,7 +81,11 @@ export default function SobrePage() {
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading title="Anos de dedicação" />
-            <div className="relative mt-10 hidden aspect-[4/5] max-w-sm overflow-hidden rounded-[3px] bg-chalk lg:block">
+            <Reveal
+              variant="image"
+              delay={150}
+              className="relative mt-10 hidden aspect-[4/5] max-w-sm overflow-hidden rounded-[3px] bg-chalk lg:block"
+            >
               <Image
                 src="/images/henrique-shape-retrato.jpg"
                 alt="Henrique fazendo pose de duplo bíceps"
@@ -82,7 +94,7 @@ export default function SobrePage() {
                 sizes="384px"
                 className="object-cover object-top"
               />
-            </div>
+            </Reveal>
           </div>
 
           <div className="max-w-[38rem] space-y-6 text-lg leading-relaxed text-steel">
@@ -127,14 +139,24 @@ export default function SobrePage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading tone="light" title="Etapa por etapa" />
           <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-1.5 bg-medal lg:block" />
-            {timeline.map((item) => (
-              <li key={item.title} className="relative border-l-2 border-medal pl-5 lg:border-l-0 lg:pl-0 lg:pt-8">
+            <Reveal
+              as="li"
+              aria-hidden
+              variant="line"
+              className="absolute inset-x-0 top-0 hidden h-1.5 bg-medal lg:block"
+            />
+            {timeline.map((item, i) => (
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={300 + i * 200}
+                className="relative border-l-2 border-medal pl-5 lg:border-l-0 lg:pl-0 lg:pt-8"
+              >
                 <span aria-hidden="true" className="absolute left-0 top-0 hidden h-6 w-px bg-chalk lg:block" />
                 <p className="font-display text-4xl font-bold text-medal">{item.mark}</p>
                 <h3 className="mt-2 font-display text-2xl font-semibold text-chalk">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-chalk/70">{item.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -145,11 +167,15 @@ export default function SobrePage() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading title="No que eu acredito" />
           <dl className="grid border-t border-iron/15 sm:grid-cols-2">
-            {values.map((v) => (
-              <div key={v.title} className="border-b border-iron/15 py-7 sm:odd:pr-8 sm:even:pl-8 sm:even:border-l">
+            {values.map((v, i) => (
+              <Reveal
+                key={v.title}
+                delay={(i % 2) * 130}
+                className="border-b border-iron/15 py-7 sm:odd:pr-8 sm:even:pl-8 sm:even:border-l"
+              >
                 <dt className="font-display text-3xl font-bold text-iron">{v.title}</dt>
                 <dd className="mt-2 leading-relaxed text-steel">{v.text}</dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
         </div>

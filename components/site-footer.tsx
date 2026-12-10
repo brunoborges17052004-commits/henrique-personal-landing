@@ -4,7 +4,7 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { site, whatsappLink } from "@/lib/site";
 
 const linkClass =
-  "rounded-[2px] text-chalk/80 transition-colors hover:text-chalk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-medal";
+  "inline-flex min-h-11 items-center rounded-[2px] text-chalk/80 transition-colors hover:text-chalk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-medal";
 
 export function SiteFooter() {
   return (
@@ -19,7 +19,7 @@ export function SiteFooter() {
 
         <nav aria-label="Rodapé">
           <h2 className="font-display text-lg font-semibold text-medal-light">Páginas</h2>
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-3">
             <li><Link href="/" className={linkClass}>Início</Link></li>
             <li><Link href="/#consultoria" className={linkClass}>Consultoria</Link></li>
             <li><Link href="/#galeria" className={linkClass}>Galeria</Link></li>
@@ -29,15 +29,15 @@ export function SiteFooter() {
 
         <div>
           <h2 className="font-display text-lg font-semibold text-medal-light">Contato</h2>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3">
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${linkClass}`}>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`gap-2.5 ${linkClass}`}>
                 <WhatsAppIcon className="h-4 w-4" />
                 {site.whatsappDisplay}
               </a>
             </li>
             <li>
-              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${linkClass}`}>
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={`gap-2.5 ${linkClass}`}>
                 <InstagramIcon className="h-4 w-4" />
                 {site.instagramHandle}
               </a>
