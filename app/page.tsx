@@ -129,40 +129,41 @@ export default function HomePage() {
       <Marquee />
 
       {/* CONSULTORIA */}
-      <section id="consultoria" className="border-t border-iron/10 bg-chalk-deep px-5 py-20 sm:px-8 sm:py-28">
+      <section id="consultoria" className="border-t-4 border-medal bg-iron px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
+            tone="light"
             title="Escolha como quer treinar"
             description="Online, de qualquer lugar, ou presencial na Zona Norte de São Paulo. Nos dois formatos o plano é feito para você e eu acompanho de perto."
           />
 
-          <div className="mt-14 grid border-y border-iron/15 lg:grid-cols-2">
+          <div className="mt-14 grid border-y border-chalk/15 lg:grid-cols-2">
             {plans.map((plan, i) => (
               <Reveal
                 as="article"
                 key={plan.name}
                 delay={i * 150}
                 className={`flex flex-col py-10 lg:py-12 ${
-                  i === 0 ? "border-b border-iron/15 lg:border-b-0 lg:border-r lg:pr-12" : "lg:pl-12"
+                  i === 0 ? "border-b border-chalk/15 lg:border-b-0 lg:border-r lg:pr-12" : "lg:pl-12"
                 }`}
               >
-                <h3 className="font-display text-4xl font-bold text-iron">{plan.name}</h3>
-                <p className="mt-2 text-lg text-steel">{plan.tagline}</p>
+                <h3 className="font-display text-4xl font-bold text-chalk">{plan.name}</h3>
+                <p className="mt-2 text-lg text-chalk/70">{plan.tagline}</p>
                 {plan.area && (
-                  <p className="mt-4 inline-flex items-center gap-2 font-semibold text-medal-deep">
+                  <p className="mt-4 inline-flex items-center gap-2 font-semibold text-medal-light">
                     <MapPinIcon className="h-5 w-5 shrink-0" />
                     {plan.area}
                   </p>
                 )}
                 <ul className="mt-8 flex-1 space-y-3.5">
                   {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-3 text-iron">
-                      <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-medal-deep" />
+                    <li key={f} className="flex items-start gap-3 text-chalk">
+                      <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-medal-light" />
                       {f}
                     </li>
                   ))}
                 </ul>
-                <ButtonLink href={whatsappLink(plan.message)} className="mt-10 self-start">
+                <ButtonLink href={whatsappLink(plan.message)} variant="medal" className="mt-10 self-start">
                   <WhatsAppIcon className="h-5 w-5" />
                   {plan.cta}
                 </ButtonLink>
